@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Estilos globais e ajustes para rodar bem em:
+  - Windows/macOS/Linux
+  - Android/iOS (inclui safe-area)
+  - Navegadores modernos e alguns mais antigos (autoprefixer)
+*/
+
+:root {
+  color-scheme: dark;
+  --sat: env(safe-area-inset-top);
+  --sar: env(safe-area-inset-right);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+}
+
+html, body {
+  height: 100%;
+}
+
+@layer base {
+  body {
+    font-family: theme('fontFamily.sans');
+    background-color: theme('colors.prosperidade.dark');
+    color: theme('colors.prosperidade.white');
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    margin: 0;
+    padding-top: var(--sat);
+    padding-right: var(--sar);
+    padding-bottom: var(--sab);
+    padding-left: var(--sal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: theme('fontFamily.heading');
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Remove tap highlight no iOS/Android */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Safari Backdrop Fix */
+.backdrop-blur-md {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* Evita “pulo” do layout no mobile quando a barra do navegador some */
+@supports (height: 100dvh) {
+  #root {
+    min-height: 100dvh;
+  }
+}
